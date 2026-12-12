@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 /**
@@ -14,16 +14,11 @@ import { motion, useMotionValue, useSpring } from 'framer-motion';
  * (ring stops springing).
  */
 export default function Cursor() {
-  const [enabled, setEnabled] = useState<boolean>(() =>
-    typeof window === 'undefined'
-      ? false
-      : !window.matchMedia('(hover: none)').matches
-  );
-  const [reduced, setReduced] = useState<boolean>(() =>
-    typeof window === 'undefined'
-      ? false
-      : window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+  // Read media queries through useSyncExternalStore: the server snapshot is
+  // always `false`, so the first client render matches the server HTML and
+  // the cursor appears right after hydration instead of causing a mismatch.
+  const enabled = useMediaQuery('(hover: hover)');
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
   const [hovering, setHovering] = useState(false);
   const [label, setLabel] = useState<string | null>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
@@ -32,19 +27,6 @@ export default function Cursor() {
   const y = useMotionValue(-100);
   const ringX = useSpring(x, { stiffness: 400, damping: 32, mass: 0.4 });
   const ringY = useSpring(y, { stiffness: 400, damping: 32, mass: 0.4 });
-
-  useEffect(() => {
-    const mqCoarse = window.matchMedia('(hover: none)');
-    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onCoarse = () => setEnabled(!mqCoarse.matches);
-    const onReduced = () => setReduced(mqReduced.matches);
-    mqCoarse.addEventListener('change', onCoarse);
-    mqReduced.addEventListener('change', onReduced);
-    return () => {
-      mqCoarse.removeEventListener('change', onCoarse);
-      mqReduced.removeEventListener('change', onReduced);
-    };
-  }, []);
 
   useEffect(() => {
     if (!enabled) return;
@@ -139,5 +121,17 @@ export default function Cursor() {
         </motion.div>
       </motion.div>
     </>
+  );
+}
+
+function useMediaQuery(query: string) {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia(query);
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false
   );
 }

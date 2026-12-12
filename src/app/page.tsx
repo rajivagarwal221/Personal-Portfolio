@@ -1,13 +1,17 @@
 "use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import Scene from '@/components/canvas/Scene';
 import VoidReveal from '@/components/ui/VoidReveal';
 import RotatingText from '@/components/ui/RotatingText';
 import HeroPortrait from '@/components/ui/HeroPortrait';
 import ContactSection from '@/components/ui/ContactSection';
-import ProjectScroll from '@/components/ui/ProjectScroll';
+import FeaturedProjects from '@/components/ui/FeaturedProjects';
+import ProjectIndex from '@/components/ui/ProjectIndex';
+import ProjectsIntro from '@/components/ui/ProjectsIntro';
+import ScrollRevealText from '@/components/ui/ScrollRevealText';
+import StatsBand, { type Highlight } from '@/components/ui/StatsBand';
 import SplitHeadline from '@/components/ui/SplitHeadline';
 import MagneticButton from '@/components/ui/MagneticButton';
 import TechMarquee from '@/components/ui/TechMarquee';
@@ -17,6 +21,17 @@ import {
   techStack,
   narrativePillars,
 } from '@/data/portfolioData';
+
+const featured = projects.filter((p) => p.featured);
+const moreWork = projects.filter((p) => !p.featured);
+
+// Every number here comes from a repo README or a role description.
+const highlights: Highlight[] = [
+  { value: 30, suffix: '+', label: 'Projects built', source: '36 public repos · 15 live' },
+  { value: 99.3, decimals: 1, suffix: '%', label: 'Precise rocket landings', source: 'Rocket-Land · 754 held-out flights' },
+  { value: 94, suffix: '%+', label: 'ASL sign accuracy', source: 'Vocalize · 29-class validation' },
+  { value: 90, suffix: '%+', label: 'Sprints on time', source: 'ONJI · team of 8' },
+];
 
 const fadeUp = {
   initial: { opacity: 0, y: 20 },
@@ -61,7 +76,7 @@ export default function Home() {
                   transition={{ duration: 0.8, delay: 0.4 }}
                   className="pointer-events-auto max-w-[180px] md:max-w-[240px] font-label-caps text-[11px] md:text-[12px] tracking-[0.2em] uppercase text-on-surface-variant leading-[1.9]"
                 >
-                  A SOFTWARE / IT ENGINEER PASSIONATE ABOUT BUILDING INTELLIGENT, SCALABLE DIGITAL PRODUCTS 🚀
+                  FULL-STACK ENGINEER WHO BUILDS AI INTO PRODUCTS, NOT ONTO THEM. ML INTERN @ FLYRANK AI · COO @ ONJI
                 </motion.p>
 
                 <motion.div
@@ -123,8 +138,16 @@ export default function Home() {
               className="mb-10 border-l-4 border-primary pl-6"
             >
               <h2 className="font-label-caps text-label-caps text-primary mb-2 uppercase tracking-widest">The Pitch</h2>
-              <h3 className="font-headline-md text-headline-md md:text-headline-lg text-fade-dark font-bold">{narrativePillars.tagline}</h3>
+              <h3 className="sr-only">{narrativePillars.tagline}</h3>
             </motion.div>
+            <ScrollRevealText
+              text={narrativePillars.statement}
+              highlight={['AI', 'into', 'products,', '30+', 'projects']}
+              className="font-headline-md font-bold tracking-[-0.02em] leading-[1.08] text-[30px] sm:text-[40px] md:text-[56px] lg:text-[68px] text-white mb-16 md:mb-24 max-w-6xl"
+            />
+            <div className="mb-16 md:mb-24">
+              <StatsBand items={highlights} />
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {narrativePillars.threads.map((t, i) => (
                 <motion.div
@@ -144,6 +167,38 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Projects — stacking featured case studies, then a hover index */}
+        <section id="projects" className="relative">
+          <ProjectsIntro
+            featured={featured}
+            moreCount={moreWork.length}
+            totalLabel="30+ on GitHub"
+            allNames={projects.map((p) => p.name)}
+          />
+
+          <FeaturedProjects projects={featured} />
+
+          <div className="px-6 md:px-margin-desktop max-w-7xl mx-auto pt-section-gap pb-10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <p className="font-data text-[11px] uppercase tracking-[0.15em] text-primary mb-3">More work · {String(moreWork.length).padStart(2, '0')}</p>
+                <h3 className="font-display italic text-[48px] md:text-[80px] tracking-[-0.02em] text-white leading-none">Index</h3>
+              </div>
+              <a
+                href="https://github.com/rajivagarwal221?tab=repositories"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="GITHUB"
+                className="inline-flex items-center gap-2 self-start sm:self-auto font-label-caps text-[10px] tracking-[0.2em] text-on-surface-variant hover:text-primary border-b border-white/20 hover:border-primary pb-1 transition-colors"
+              >
+                EVERY REPO ON GITHUB
+                <span className="material-symbols-outlined text-[14px]">arrow_outward</span>
+              </a>
+            </div>
+            <ProjectIndex projects={moreWork} />
+          </div>
+        </section>
+
         {/* Work Experience */}
         <section className="px-6 md:px-margin-desktop py-section-gap overflow-hidden" id="experience">
           <div className="max-w-4xl mx-auto">
@@ -152,19 +207,9 @@ export default function Home() {
               <p className="text-on-surface-variant max-w-xl mx-auto">10 roles across 8 organizations — operator, engineer, builder.</p>
               <div className="h-px w-24 bg-primary/40 mx-auto mt-6" />
             </div>
-            <div className="relative flex flex-col items-center">
-              <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white/10 -translate-x-1/2 hidden md:block" />
-              <div className="w-full space-y-20 relative">
-                {experiences.map((exp, i) => (
-                  <ExperienceItem key={i} exp={exp} index={i} />
-                ))}
-              </div>
-            </div>
+            <Timeline />
           </div>
         </section>
-
-        {/* Projects — pinned horizontal 3D cover-flow scroll */}
-        <ProjectScroll projects={projects} />
 
         {/* Core Capabilities */}
         <section className="px-6 md:px-margin-desktop py-section-gap">
@@ -259,5 +304,27 @@ function ExperienceItem({ exp, index }: { exp: { title: string; company: string;
 
       <div className={`hidden md:block md:w-1/2 ${exp.align === 'right' ? 'md:pl-0' : 'md:pr-0'}`} />
     </motion.div>
+  );
+}
+
+/** Experience timeline whose centre line draws itself as you scroll. */
+function Timeline() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.7', 'end 0.6'] });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 });
+  return (
+    <div ref={ref} className="relative flex flex-col items-center">
+      <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white/10 -translate-x-1/2 hidden md:block" />
+      <motion.div
+        aria-hidden
+        style={{ scaleY }}
+        className="absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 origin-top bg-gradient-to-b from-primary via-primary to-primary/0 shadow-[0_0_12px_rgba(192,193,255,0.6)] hidden md:block"
+      />
+      <div className="w-full space-y-20 relative">
+        {experiences.map((exp, i) => (
+          <ExperienceItem key={i} exp={exp} index={i} />
+        ))}
+      </div>
+    </div>
   );
 }

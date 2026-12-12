@@ -149,6 +149,17 @@ body {
   font-family: "Space Grotesk", sans-serif;
 }
 
+/* Editorial display serif + data mono, used in the Projects section.
+   The font files and CSS variables come from next/font in layout.tsx. */
+.font-display {
+  font-family: var(--font-instrument-serif), "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.font-data {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
 /* Glass morphism card */
 .glass-card {
   background: rgba(17, 17, 17, 0.7);

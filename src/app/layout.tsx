@@ -4,14 +4,30 @@ import Footer from '@/components/ui/Footer';
 import SmoothScroll from '@/components/ui/SmoothScroll';
 import Cursor from '@/components/ui/Cursor';
 import Grain from '@/components/ui/Grain';
+import ScrollProgress from '@/components/ui/ScrollProgress';
 import type { Metadata } from 'next';
-import { Space_Grotesk } from 'next/font/google';
+import { Space_Grotesk, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
   display: 'swap',
   variable: '--font-space-grotesk',
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-instrument-serif',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  display: 'swap',
+  variable: '--font-jetbrains-mono',
 });
 
 const SITE = 'https://rajivagarwal.vercel.app';
@@ -23,7 +39,7 @@ export const metadata: Metadata = {
     template: '%s — Rajiv Agarwal',
   },
   description:
-    'Rajiv Agarwal — software engineer who builds machine learning into shipped products. COO @ ONJI. 15+ live deployments across reinforcement learning, computer vision, RAG and anomaly detection, built with React, Next.js, FastAPI and PyTorch.',
+    'Rajiv Agarwal — software engineer who builds machine learning into shipped products. COO @ ONJI. 30+ projects built and 15 live across reinforcement learning, computer vision, RAG and anomaly detection, built with React, Next.js, FastAPI and PyTorch.',
   keywords: [
     'Rajiv Agarwal',
     'Full-stack engineer',
@@ -46,14 +62,14 @@ export const metadata: Metadata = {
     url: SITE,
     title: 'Rajiv Agarwal — Software Engineer | Machine Learning',
     description:
-      'Full-stack + AI, not AI on top of full-stack. 15+ live deployments.',
+      'Full-stack + AI, not AI on top of full-stack. 30+ projects, 15 live.',
     siteName: 'Rajiv Agarwal',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Rajiv Agarwal — Software Engineer | Machine Learning',
     description:
-      'Full-stack + AI, not AI on top of full-stack. 15+ live deployments.',
+      'Full-stack + AI, not AI on top of full-stack. 30+ projects, 15 live.',
   },
   robots: {
     index: true,
@@ -86,7 +102,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`dark ${spaceGrotesk.variable}`}>
+    <html lang="en" className={`dark ${spaceGrotesk.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}>
       <head>
         <link
           rel="stylesheet"
@@ -106,6 +122,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <Grain />
+        <ScrollProgress />
         <Cursor />
         <SmoothScroll>
           <Navbar />

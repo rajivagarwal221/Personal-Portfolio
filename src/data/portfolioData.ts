@@ -10,10 +10,14 @@ export interface Experience {
 export interface Project {
   name: string;
   type: string;
+  year: string;
   desc: string;
-  img: string;
-  link: string;
-  align: 'start' | 'end';
+  /** Real screenshot of the live build (public/projects) or a project render. */
+  img?: string;
+  live?: string;
+  repo?: string;
+  /** One-line proof point shown large on featured cards. */
+  metric?: string;
   featured?: boolean;
   tags?: string[];
 }
@@ -25,7 +29,7 @@ export interface Stat {
 
 export const stats: Stat[] = [
   { label: 'ROLES HELD', value: '10 ACROSS 8 ORGS' },
-  { label: 'PROJECTS SHIPPED', value: '15+ LIVE' },
+  { label: 'PROJECTS BUILT', value: '30+ · 15 LIVE' },
   { label: 'ON-TIME DELIVERY', value: '90%+ SPRINTS' },
   { label: 'PAGE LOAD', value: '−40% ONJI' },
 ];
@@ -113,116 +117,246 @@ export const experiences: Experience[] = [
   },
 ];
 
+const GH = 'https://github.com/rajivagarwal221/';
+
 export const projects: Project[] = [
-  // ─── TIER 2 FEATURED (lead with the strongest new reveal) ────────────────
+  // ─── FEATURED: pinned, stacking full-width cards ─────────────────────────
   {
     name: 'TRADELINE',
-    type: 'FORENSICS / 3D',
-    desc: 'Air-gapped Bitcoin forensics workstation, built solo for a Smart India Hackathon problem — a 120-tree Isolation Forest and 6 behavioral detectors in pure TypeScript, rendered as a WebGL 3D entity graph with zero outbound network calls.',
-    img: 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=1600&q=80&auto=format&fit=crop',
-    link: 'https://tradeline-psi.vercel.app/',
-    align: 'start',
+    type: 'BLOCKCHAIN FORENSICS / 3D',
+    year: '2026',
+    desc: 'Air-gapped Bitcoin forensics workstation, built solo for a Smart India Hackathon problem. A 120-tree Isolation Forest and 6 behavioural detectors in pure TypeScript, rendered as a WebGL 3D entity graph, with zero outbound network calls.',
+    img: '/projects/tradeline.webp',
+    live: 'https://tradeline-psi.vercel.app/',
+    repo: GH + 'SIH-project-',
+    metric: '0 network calls · 120-tree Isolation Forest',
     featured: true,
-    tags: ['TypeScript', 'React', 'Three.js', 'Isolation Forest', 'Air-gapped']
+    tags: ['TypeScript', 'React', 'Three.js', 'Isolation Forest'],
+  },
+  {
+    name: 'Yojana-Sarthi',
+    type: 'CIVIC AI / RAG',
+    year: '2026',
+    desc: 'Civic platform in English, Hindi and Marathi: photo and location complaint filing, status tracking, a staff triage queue, and a RAG scheme finder that gives source-cited eligibility answers over 85 Maharashtra schemes.',
+    img: '/projects/citizen.webp',
+    live: 'https://citizen-app-xi.vercel.app/',
+    repo: GH + 'Yojana-Sarthi',
+    metric: '85 schemes · 3 languages · cited answers',
+    featured: true,
+    tags: ['React', 'Supabase', 'FastAPI', 'FAISS', 'Gemini'],
   },
   {
     name: 'Rocket-Land',
-    type: 'DEEP RL',
-    desc: 'Self-landing rocket trained with deep RL — a 17-stage PPO curriculum, then SAC. 97% precise and 98.5% safe landings under sensor noise, observation delay, actuator lag and variable gravity. 2-person team.',
+    type: 'GUIDANCE & CONTROL / RL',
+    year: '2026',
+    desc: 'Lands a gimballed rocket on a pad in a MuJoCo 6-DOF simulation using only the 16 sensor values a real vehicle has, with wind, gusts, engine lag, sensor delay and noise all switched on. Classical guidance beat learned SAC policies once both were tested. 2-person team.',
     img: '/rocket-land.jpg',
-    link: 'https://github.com/rajivagarwal221/Rocket-Land',
-    align: 'end',
+    repo: GH + 'Rocket-Land',
+    metric: '99.3% precise landings · 754 held-out flights',
     featured: true,
-    tags: ['PyTorch', 'Stable-Baselines3', 'PPO → SAC', 'Blender']
-  },
-
-  // ─── TIER 1: ON-SITE, KEEP + IMPROVE ─────────────────────────────────────
-  {
-    name: 'PacPay',
-    type: 'FINTECH / PWA',
-    desc: 'Gamified financial PWA with an AI coach — XP system, real-time analytics, Gemini AI integration. Strongest product narrative.',
-    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA5EaU1wpVLyx6dfGkz7PWbYKaIGQqafqJF6isCAxcghlmZsPyIOw30jczDMLFsHV4em-pYIzYqnQKEV-3uIUVxECujqvS5dspnsBh6Kh5PVFlu6ZWSZ3bJ7Xy82I0t94mABhOU0I2vspnzhYyavrMQp3DOLRq-uWr917DVheiE77AyUoe17pOjGTJgLwl5Q_AvOwH6_TccyNFnNs9Xp6pyax6SrJ0nzfAgGkWle6OUhVAN_y8Or2lIhGyry42edwz389q_kZZE7xc',
-    link: 'https://pacpay.vercel.app/',
-    align: 'end',
-    featured: true,
-    tags: ['Next.js', 'Gemini AI', 'PWA', 'Gamification']
+    tags: ['Python', 'MuJoCo', 'PyTorch', 'SAC', 'Blender'],
   },
   {
-    name: 'Nagrik Sahayata / Yojana-Sarthi',
-    type: 'CIVIC / RAG',
-    desc: 'Civic platform in English, Hindi and Marathi — photo and location complaint filing, status tracking, a staff triage queue, and a RAG scheme finder with source-cited eligibility answers over 85 Maharashtra schemes.',
-    img: '/yojana-sarthi.png',
-    link: 'https://citizen-app-xi.vercel.app/',
-    align: 'start',
+    name: 'Vocalize',
+    type: 'COMPUTER VISION / CNN',
+    year: '2025',
+    desc: '29-class ASL sign recognition running in the browser: a CNN with MediaPipe hand landmarks and OpenCV processing, fast enough that signing feels like conversation, plus a sentence-building chatbot.',
+    img: '/projects/vocalize.webp',
+    live: 'https://asl-sign-recognition-alpha.vercel.app/',
+    repo: GH + 'ASL---Vocalize',
+    metric: '94%+ val accuracy · <50 ms per frame',
     featured: true,
-    tags: ['React', 'Supabase', 'FastAPI', 'FAISS', 'Gemini']
+    tags: ['TensorFlow.js', 'MediaPipe', 'OpenCV', 'CNN'],
+  },
+  {
+    name: 'AHAAR',
+    type: 'COMPUTER VISION / FOOD',
+    year: '2026',
+    desc: 'Fridge-to-recipe kitchen assistant. A YOLOv11 ingredient detector trained on a 218-class Indian food manifest, served by FastAPI behind an 8-page React app. 3-person academic project.',
+    img: '/projects/aahar.webp',
+    live: 'https://aahar-six.vercel.app/',
+    repo: GH + 'Aahar-Kitchen-System',
+    metric: '0.96 mAP50 · 218 food classes',
+    featured: true,
+    tags: ['YOLOv11', 'FastAPI', 'React', 'TypeScript'],
   },
   {
     name: 'Aakash Enterprises',
-    type: 'ERP',
-    desc: 'Sales and inventory platform that replaced a business\'s spreadsheet workflow. Most-iterated codebase — 85 commits, 8 normalized Postgres tables, an OpenAPI spec that generates typed React Query hooks.',
-    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCCjTwbWGqamPAgaAeMlOumlU6TFBZRx-eH4zyGwW2j8M_HjqRBCcWjdfW2icWyy5FvmqT3pyp29c2JaxAVy1JG-okZQ-8js4U9IKydVHU6MzG-BdwBHpg_UIFXJP--K6PgozqOMtXATt4Bg80YulDpFbQHXTt-slk2l2UeEV89v13RJI0B1b_sXwtMrQY6ZGfSq0gxMuQfUVa6ny7Pg2Eo10hmUDA_Of57ecaZ-4KcFOA8Q5KWVv6TlgcAAjVCt_zKK78wzwY23z4',
-    link: 'https://aakash-enterprises-frontend.vercel.app/',
-    align: 'end',
-    tags: ['Express 5', 'PostgreSQL', '85 commits', '8 PG tables']
+    type: 'CLIENT ERP',
+    year: '2026',
+    desc: "Sales and inventory platform that replaced a real business's spreadsheet workflow: customers, stock and transactions over a REST API, with an OpenAPI spec that generates typed React Query hooks.",
+    img: '/projects/aakash.webp',
+    live: 'https://aakash-enterprises-frontend.vercel.app/',
+    repo: GH + 'Aakash-Enterprises',
+    metric: '85 commits · 8 normalised Postgres tables',
+    featured: true,
+    tags: ['Express 5', 'PostgreSQL', 'OpenAPI', 'React Query'],
+  },
+  {
+    name: 'PacPay',
+    type: 'FINTECH / PWA',
+    year: '2026',
+    desc: 'Gamified finance PWA for students: earn XP, clear missions and climb leaderboards against your own spending. A Gemini coach reads rank, XP and behaviour score to give advice. SplitSmart adds UPI bill-splitting on top.',
+    img: '/projects/pacpay.webp',
+    live: 'https://pacpay.vercel.app/',
+    repo: GH + 'PacPay',
+    metric: 'XP · missions · Gemini AI coach',
+    featured: true,
+    tags: ['Next.js', 'Firebase', 'Gemini', 'PWA'],
+  },
+
+  // ─── MORE WORK: hover index ──────────────────────────────────────────────
+  {
+    name: 'M.O.N.D.A.Y.',
+    type: 'AI VOICE AGENT',
+    year: '2026',
+    desc: 'Laptop voice assistant with a holographic Three.js face. Routes every request to the cheapest model lane that can do it well: a local model, free APIs, an everyday agent brain, and frontier tools only when needed.',
+    repo: GH + 'Monday-AI',
+    tags: ['Node.js', 'React', 'Three.js', 'GLSL', 'Agents'],
+  },
+  {
+    name: 'Awaken IQ',
+    type: 'CLIENT PORTAL / PAYMENTS',
+    year: '2026',
+    desc: 'Marketing site, student and parent portal and admin console for a Navi Mumbai learning centre: course enrolment, Razorpay checkout with server-side signature checks and webhooks, attendance, feedback and live Zoom classes.',
+    repo: GH + 'Awaken-IQ',
+    tags: ['Node.js', 'Express', 'Razorpay', 'Role-based access'],
+  },
+  {
+    name: 'Squaredec Interiors',
+    type: 'CLIENT WEBSITE',
+    year: '2026',
+    desc: 'Website for a civil and interior contractor with 25 years of work across Mumbai, Thane and Navi Mumbai: services, a 127+ project portfolio, clients, process and quote requests.',
+    img: '/projects/squaredec.webp',
+    live: 'https://squaredec-project.vercel.app/',
+    tags: ['TanStack Start', 'React', 'TypeScript', 'Tailwind'],
+  },
+  {
+    name: 'AI EXPO',
+    type: '3D HACKATHON PLATFORM',
+    year: '2026',
+    desc: 'Subway-runner themed hackathon platform in 3D: five-step registration with a custom runner avatar, crew codes to form teams, and a QR hack pass. 66 automated tests.',
+    repo: GH + 'AI-EXPO-Hackathon',
+    tags: ['React 19', 'React Three Fiber', 'Zustand', 'Vitest'],
+  },
+  {
+    name: 'SplitSmart',
+    type: 'FINTECH / UPI',
+    year: '2026',
+    desc: 'Bill splitting inside the PacPay game: groups, expenses, a debt simplifier that finds the fewest payments, and one-tap UPI settle-up links and QR codes.',
+    img: '/projects/splitsmart.webp',
+    live: 'https://split-smart-2.vercel.app/',
+    repo: GH + 'SplitSmart',
+    tags: ['Next.js', 'Zustand', 'Firebase', 'UPI'],
+  },
+  {
+    name: 'LuxeCity AI Glow',
+    type: 'AI BUILDATHON',
+    year: '2026',
+    desc: 'Luxury salon discovery for Mumbai with an AI beauty advisor, an AI stylist matchmaker and live Google Places search.',
+    img: '/projects/luxecity.webp',
+    live: 'https://mumbai-luxe.vercel.app/',
+    repo: GH + 'AI-Buildathon',
+    tags: ['React 19', 'Vite', 'Firebase', 'Places API'],
+  },
+  {
+    name: 'Hush',
+    type: 'AI PRODUCTIVITY',
+    year: '2026',
+    desc: 'Local-first AI to-do app: voice or natural-language capture, an agent that works on tasks and asks for review, list, board and calendar views, and a command palette.',
+    img: '/projects/hush.webp',
+    live: 'https://monday-cyan.vercel.app/',
+    repo: GH + 'Monday',
+    tags: ['React', 'TypeScript', 'Dexie', 'Framer Motion'],
+  },
+  {
+    name: 'Sidhi Florals',
+    type: 'CLIENT POS / PWA',
+    year: '2026',
+    desc: 'Billing, inventory and bouquet management for a working flower shop: custom bouquet builder, stock and margins, customer credit, five sales reports and WhatsApp receipts.',
+    img: '/projects/sidhi.webp',
+    live: 'https://sidhi-florals.vercel.app/',
+    repo: GH + 'Sidhi-Florals',
+    tags: ['TypeScript', 'PWA', 'Reports'],
+  },
+  {
+    name: 'Flora',
+    type: 'FLUTTER APP',
+    year: '2026',
+    desc: 'Flutter version of the flower-shop system for Android and web: Firestore transactions for billing, reorder proposals and seven-day demand ranges.',
+    live: 'https://floraflutter.vercel.app/',
+    repo: GH + 'flora-flutter',
+    tags: ['Flutter', 'Dart', 'Firestore'],
   },
   {
     name: 'Aquapure',
-    type: 'IOT / DATA',
-    desc: 'Intelligent water management + conservation. Pulls live USGS + EPA datasets for real-time quality tracking.',
-    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDubbBplN-Ggsr9R4wfWe4EdsPOgazVzNmszAfWCiq_-EAjJ4NZ2Tvy7Gd9hig9RkWEXFX4XQRnILumNmH54Adr-abr28OasvMXUvBRqiEPPeH_nguSkcBpMmrOj0dJbXTtugnYAm23vy-gC-mNU_v7FiAhG0PrL3moAh7rhF8kCgPg_qQkeU11E2xtZg6g1glqotLxScbJSZVoaolptaifZ4e_t0dlRkDjp4hr2T1VWFJH9jLH2oe0w8rf6mxQX4z4PLlW9MBeqqY',
-    link: 'https://aquacare-final.vercel.app/',
-    align: 'start',
-    tags: ['IoT', 'USGS', 'EPA', 'React']
+    type: 'WATER INTELLIGENCE',
+    year: '2025',
+    desc: 'Water-quality intelligence platform pulling live USGS and EPA datasets for real-time telemetry and pathogen tracking.',
+    img: '/projects/aquapure.webp',
+    live: 'https://aquacare-final.vercel.app/',
+    repo: GH + 'Aquapure',
+    tags: ['TypeScript', 'USGS', 'EPA'],
   },
-
-  // ─── TIER 2: STRONG, DEPLOYED, NEW TO THE SITE ───────────────────────────
   {
-    name: 'Vocalize (ASL)',
-    type: 'CV / CNN',
-    desc: '29-class ASL sign recognition — CNN at 94%+ validation accuracy and under 50 ms per frame with MediaPipe hand landmarks, running in-browser on TensorFlow.js with a sentence-building chatbot.',
-    img: 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=1600&q=80&auto=format&fit=crop',
-    link: 'https://asl-sign-recognition-alpha.vercel.app/',
-    align: 'end',
-    tags: ['CNN', 'MediaPipe', '94% acc', 'sub-50ms']
+    name: 'GeoResearch Pipeline',
+    type: 'AI RESEARCH AGENT',
+    year: '2026',
+    desc: 'One command runs web research, a cross-reference audit, a YouTube script and an IEEE LaTeX paper, on free-tier models.',
+    img: '/projects/georesearch.webp',
+    live: 'https://research-website-peach-six.vercel.app/',
+    repo: GH + 'Research-Website',
+    tags: ['Python', 'Gemini', 'Groq', 'Tavily'],
+  },
+  {
+    name: 'Financial Agent Planner',
+    type: 'AI FINANCE AGENT',
+    year: '2026',
+    desc: 'AI financial advisor chat for students that answers from your own profile, goals and spending, with live stock quotes and a local-model fallback.',
+    repo: GH + 'Financial-Agent-Planner',
+    tags: ['Gemini', 'Finnhub', 'Firebase', 'Ollama'],
   },
   {
     name: 'Smart Agri IoT',
     type: 'IOT / AGTECH',
-    desc: 'IoT-based agricultural monitoring — sensor telemetry, dashboarding, and automated advisories for small-plot farming.',
-    img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600&q=80&auto=format&fit=crop',
-    link: 'https://smart-iot-agricultural-system.vercel.app/',
-    align: 'start',
-    tags: ['IoT', 'Agriculture', 'Sensors']
+    year: '2025',
+    desc: 'Agricultural monitoring with sensor telemetry, dashboards and automated advisories for small-plot farming.',
+    img: '/projects/agri.webp',
+    live: 'https://smart-iot-agricultural-system.vercel.app/',
+    repo: GH + 'Smart-IOT-Based-Agricultural-System',
+    tags: ['IoT', 'Sensors', 'Dashboards'],
   },
-  {
-    name: 'AHAAR',
-    type: 'CV / FOOD',
-    desc: 'Fridge-to-recipe food assistant — a YOLOv11 ingredient detector trained on a 218-class Indian food manifest (0.96 validation mAP50), served by FastAPI behind an 8-page React app. 3-person academic project.',
-    img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1600&q=80&auto=format&fit=crop',
-    link: 'https://aahar-six.vercel.app/',
-    align: 'end',
-    tags: ['YOLOv11', 'FastAPI', 'React', 'TypeScript']
-  },
-
-  // ─── TIER 3: AI / AGENTS — "AI engineer" narrative ──────────────────────
   {
     name: 'Jarvis AI',
-    type: 'AI AGENTS',
-    desc: 'Multi-agent AI dev system targeted at above-average PCs. Companion to the FlyRank AI role.',
-    img: 'https://images.unsplash.com/photo-1555255707-c07966088b7b?w=1600&q=80&auto=format&fit=crop',
-    link: 'https://github.com/rajivagarwal221/Jarvis-ai',
-    align: 'start',
-    tags: ['Multi-agent', 'LLM', 'Local']
+    type: 'LOCAL AI DEV STACK',
+    year: '2026',
+    desc: 'Fully local, free AI coding stack: DeepSeek writes and Qwen reviews behind one OpenAI-compatible LiteLLM endpoint for VS Code and Aider.',
+    repo: GH + 'Jarvis-ai',
+    tags: ['Ollama', 'LiteLLM', 'Aider'],
   },
   {
-    name: 'Attention Is All You Need',
-    type: 'ML FUNDAMENTALS',
-    desc: 'Transformer architecture implemented from scratch — not an API wrapper, actual ML fundamentals. Great AI/ML credibility signal.',
-    img: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1600&q=80&auto=format&fit=crop',
-    link: 'https://github.com/rajivagarwal221/Attention-Is-All-You-Need-Implementation',
-    align: 'end',
-    tags: ['Transformer', 'From scratch', 'NumPy']
+    name: 'Attention Lab',
+    type: 'ML FROM SCRATCH',
+    year: '2025',
+    desc: 'Transformer mechanisms implemented in pure NumPy without autograd, plus an in-browser lab for attention heatmaps and positional encodings.',
+    repo: GH + 'Attention-Is-All-You-Need-Implementation',
+    tags: ['NumPy', 'Transformers', 'Visualisation'],
+  },
+  {
+    name: 'College IMS Portal',
+    type: 'LARAVEL',
+    year: '2026',
+    desc: 'Information management system for a college: student registration, profiles and an admin view, built on Laravel.',
+    repo: GH + 'College-IMS-Portal',
+    tags: ['PHP', 'Laravel', 'Blade'],
+  },
+  {
+    name: 'MedSync',
+    type: 'LARAVEL',
+    year: '2026',
+    desc: 'Patient management system with authentication, a searchable patient directory and full record CRUD.',
+    repo: GH + 'First-PHP-project',
+    tags: ['PHP', 'Laravel Breeze', 'Tailwind'],
   },
 ];
 
@@ -244,9 +378,10 @@ export const techStack: string[] = [
 ];
 
 export const narrativePillars = {
-  tagline: 'Full-stack + AI, not AI on top of full-stack.',
+  tagline: 'Full-stack engineer who builds AI into products, not onto them.',
+  statement: 'I build AI into products, not onto them. 30+ projects built, 15 of them live, across forensics, computer vision, RAG, reinforcement learning and agents, from model to interface.',
   threads: [
-    'Shipping cadence > perfection — 15+ live deployments, sub-month build-ship cycles.',
+    'Shipping cadence > perfection — 30+ projects built, 15 live, sub-month build-ship cycles.',
     'Range — web, mobile, reinforcement learning, computer vision, RAG, agents, forensics.',
     'From-scratch literacy — Transformer impl + CNN from scratch, not just an API-glue dev.',
   ],

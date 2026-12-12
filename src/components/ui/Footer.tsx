@@ -29,8 +29,8 @@ export default function Footer() {
           {/* Column 1 — short bio */}
           <div className="max-w-md">
             <p className="text-on-surface-variant leading-relaxed">
-              Software / IT Engineer in Thane. Building the bridge between
-              AI/ML innovation and production software.
+              Full-stack engineer who builds AI into products, not onto them.
+              Third-year IT at FCRIT, Mumbai · ML intern at FlyRank AI · COO at ONJI.
             </p>
           </div>
 
