@@ -128,6 +128,11 @@ function Card({
             <h3 className="mt-1 md:mt-2 font-display font-normal tracking-[-0.02em] leading-[0.9] text-[46px] sm:text-[58px] lg:text-[84px] xl:text-[96px] text-white">
               {project.name}
             </h3>
+            {project.role && (
+              <p className="mt-2 md:mt-3 font-data text-[10px] md:text-[11px] uppercase tracking-[0.12em] text-white/45">
+                {project.role}
+              </p>
+            )}
 
             {project.metric && (
               <ul className="mt-3 md:mt-6 space-y-1">

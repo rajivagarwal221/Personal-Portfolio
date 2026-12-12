@@ -128,8 +128,11 @@ function Shot({
       {project.img && (
         <Image src={project.img} alt={`${project.name} screenshot`} fill sizes="(min-width: 768px) 23vw, 42vw" loading="eager" className="object-cover object-top" />
       )}
-      <span className="absolute left-2 bottom-2 font-data text-[9px] md:text-[10px] px-2 py-0.5 rounded-full bg-black/70 text-white/80 backdrop-blur-sm">
-        {project.name}
+      <span className="absolute left-2 right-2 bottom-2 flex w-fit max-w-[calc(100%-1rem)] items-center gap-1.5 font-data text-[9px] md:text-[10px] px-2 py-0.5 rounded-full bg-black/75 text-white/85 backdrop-blur-sm">
+        <span className="shrink-0">{project.name}</span>
+        {project.metric && (
+          <span className="hidden md:inline truncate text-primary">· {project.metric.split(' · ')[0]}</span>
+        )}
       </span>
     </motion.div>
   );
